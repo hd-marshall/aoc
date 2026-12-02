@@ -1,32 +1,21 @@
 package day_one;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
 
-public class DustyShed {
+import utils.utils;
 
-    static List<Integer> readInputs(Path file) throws IOException {
-        List<Integer> inputs = new ArrayList<>();
-        // thanks craig.
-        for (String line : Files.readAllLines(file)) {
-            line = line.trim();
-            if (!line.isEmpty()) {
-                // add all values to the input list.
-                inputs.add(Integer.parseInt(line));
-            }
-        }
-        return inputs;
-    }
+public class DustyShed {
 
     public static void main(String[] args) throws IOException {
         // get the input values for the problem.
-        Path file = Path.of("2026/day_one/partOneInput.txt");
-        List<Integer> idList = readInputs(file);
+        Path file = Path.of("2026/day_one/input.txt");
+        utils helper = new utils(file);
+        List<Integer> idList = helper.readInputsIntList();
 
         // make the dict for tallying up sum of the ids.
         HashMap<Integer, Integer> idMap = new HashMap<>();
