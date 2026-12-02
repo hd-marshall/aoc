@@ -10,7 +10,17 @@ import utils.utils;
 
 public class FulminatingFarmland {
 
-    private static Integer partOne(HashMap<Character, Integer> colourMap, Deque<Character> charStack) {
+    private static Integer partOne(Deque<Character> charStack) {
+        // map the colour to a value.
+        HashMap<Character, Integer> colourMap = new HashMap<>(Map.of(
+            'r', 1,
+            'o', 2,
+            'y', 3,
+            'g', 4,
+            'b', 5,
+            'v', 6
+        ));
+
         Integer totalDistance = 0;
         // always starts at the letter "r".
         Character currColour = 'r';
@@ -37,7 +47,7 @@ public class FulminatingFarmland {
         return totalDistance;
     }
 
-    private static Integer partTwo(HashMap<Character, Integer> colourMap, Deque<Character> charStack) {
+    private static Integer partTwo(Deque<Character> charStack) {
         HashMap<Character, Integer> colourCount = new HashMap<>();
 
         while (!charStack.isEmpty()) {
@@ -63,18 +73,8 @@ public class FulminatingFarmland {
         Path file = Path.of("2026/day_two/input.txt");
         utils helper = new utils(file);
 
-        // map the colour to a value.
-        HashMap<Character, Integer> colourMap = new HashMap<>(Map.of(
-            'r', 1,
-            'o', 2,
-            'y', 3,
-            'g', 4,
-            'b', 5,
-            'v', 6
-        ));
-
         // each part pops the stack empty, so give each one its own fresh copy.
-        partOne(colourMap, helper.readInputsCharStack());
-        partTwo(colourMap, helper.readInputsCharStack());
+        partOne(helper.readInputsCharStack());
+        partTwo(helper.readInputsCharStack());
     }   
 }
