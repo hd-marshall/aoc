@@ -69,11 +69,12 @@ public class FulminatingFarmland {
         System.out.println("Part Two -> Total Distance: " + totalDistance);
         return totalDistance;
     }
+    
     public static void main(String[] args) throws IOException {
         Path file = Path.of("2026/day_two/input.txt");
         utils helper = new utils(file);
 
-        // each part pops the stack empty, so give each one its own fresh copy.
+        // each part pops the stack until it is empty.
         partOne(helper.readInputsCharStack());
         partTwo(helper.readInputsCharStack());
     }   
