@@ -1,4 +1,4 @@
-package day_two;
+package day_2;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -71,7 +71,7 @@ public class FulminatingFarmland {
     }
     
     public static void main(String[] args) throws IOException {
-        Path file = Path.of("2026/day_two/input.txt");
+        Path file = Path.of("2026/day_2/input.txt");
         utils helper = new utils(file);
 
         // each part pops the stack until it is empty.

@@ -1,4 +1,4 @@
-package day_one;
+package day_1;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -13,7 +13,7 @@ public class DustyShed {
 
     public static void main(String[] args) throws IOException {
         // get the input values for the problem.
-        Path file = Path.of("2026/day_one/input.txt");
+        Path file = Path.of("2026/day_1/input.txt");
         utils helper = new utils(file);
         List<Integer> idList = helper.readInputsIntList();
 
