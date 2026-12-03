@@ -29,7 +29,7 @@ public class FoggyForest {
                     // top right x coord.
                     int right = intList.get(k);
 
-                    // width of the potential sqaure.
+                    // width of the potential square.
                     int size = right - left;
 
                     // out of bounds check.
