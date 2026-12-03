@@ -9,7 +9,7 @@ import java.util.ArrayList;
 
 public class FoggyForest {
 
-    public static Integer partOne(List<List<Integer>> rowList) {
+    public static Integer getSquares(List<List<Integer>> rowList, boolean symSquares) {
 
         Integer totalSquares = 0;
 
@@ -29,20 +29,24 @@ public class FoggyForest {
                     // top right x coord.
                     int right = intList.get(k);
 
-                    // width of the potential square.
-                    int size = right - left;
+                    // width of the potential sqaure.
+                    int width = right - left;
 
                     // out of bounds check.
-                    int bottomRow = i + size;
-                    if (bottomRow >= rowList.size()) {
+                    int bottomRowWidth = i + width;
+                    if (bottomRowWidth >= rowList.size()) {
                         continue;
                     }
 
                     // get all x coords in bottomRow.
-                    List<Integer> bottomList = rowList.get(bottomRow);
+                    List<Integer> bottomList = rowList.get(bottomRowWidth);
 
                     if (bottomList.contains(left) && bottomList.contains(right)) {
                         totalSquares += 1;
+                    }
+
+                    if (symSquares) {
+                        totalSquares += partTwo(left, width, bottomList);
                     }
                 }
             }
@@ -51,9 +55,21 @@ public class FoggyForest {
         return totalSquares;
     }
 
-    public static Integer partTwo(List<List<Integer>> rowList) {
+    public static Integer partTwo(Integer left, Integer width, List<Integer> bottomList) {
+        
+        Integer totalSquares = 0;
 
-        Integer totalSquares = partOne(rowList);
+        for (int i = 0; i < bottomList.size(); i++) {
+
+            Integer bottomXCoord = bottomList.get(i);
+
+            if (bottomXCoord + width < bottomList.size()) {
+                if (bottomList.contains(left) && bottomList.contains(left + width)) {
+                    totalSquares += 1;
+                }
+            } 
+        }
+
         return totalSquares;
     }
 
@@ -80,7 +96,9 @@ public class FoggyForest {
             rowList.add(intList);
         }
 
-        System.out.println("Day 3 - Part One -> " + partOne(rowList));
-        System.out.println("Day 3 - Part Two -> " + partOne(rowList));
+        boolean symSquares = true;
+        System.out.println("Day 3 - Part One -> " + getSquares(rowList, !symSquares));
+
+        System.out.println("Day 3 - Part Two -> " + getSquares(rowList, symSquares));
     }
 }
