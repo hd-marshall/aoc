@@ -9,7 +9,8 @@ import java.util.ArrayList;
 
 public class FoggyForest {
 
-    public static Integer getSquares(List<List<Integer>> rowList, boolean symSquares) {
+    // PART ONE.
+    public static Integer getSquares(List<List<Integer>> rowList) {
 
         Integer totalSquares = 0;
 
@@ -29,24 +30,20 @@ public class FoggyForest {
                     // top right x coord.
                     int right = intList.get(k);
 
-                    // width of the potential sqaure.
+                    // width of the potential square.
                     int width = right - left;
 
                     // out of bounds check.
-                    int bottomRowWidth = i + width;
-                    if (bottomRowWidth >= rowList.size()) {
+                    int bottomRow = i + width;
+                    if (bottomRow >= rowList.size()) {
                         continue;
                     }
 
                     // get all x coords in bottomRow.
-                    List<Integer> bottomList = rowList.get(bottomRowWidth);
+                    List<Integer> bottomList = rowList.get(bottomRow);
 
                     if (bottomList.contains(left) && bottomList.contains(right)) {
                         totalSquares += 1;
-                    }
-
-                    if (symSquares) {
-                        totalSquares += partTwo(left, width, bottomList);
                     }
                 }
             }
@@ -55,22 +52,54 @@ public class FoggyForest {
         return totalSquares;
     }
 
-    public static Integer partTwo(Integer left, Integer width, List<Integer> bottomList) {
-        
+    // PART TWO.
+    public static Integer getRotatedSquares(List<List<Integer>> rowList, Integer gridWidth) {
+
         Integer totalSquares = 0;
 
-        for (int i = 0; i < bottomList.size(); i++) {
+        // loop y axis list.
+        for (int i = 0; i < rowList.size(); i++) {
 
-            Integer bottomXCoord = bottomList.get(i);
+            // loop x axis list.
+            for (int j = 0; j < rowList.get(i).size(); j++) {
 
-            if (bottomXCoord + width < bottomList.size()) {
-                if (bottomList.contains(left) && bottomList.contains(left + width)) {
-                    totalSquares += 1;
+                Integer x = rowList.get(i).get(j);
+                Integer y = i;
+
+                // create x vector.
+                for (int dx = 1; dx < gridWidth; dx++) {
+                    // create y vector.
+                    for (int dy = 1; dy < rowList.size(); dy++) {
+
+                        // check the new coords are inbounds.
+                        boolean isDxInbounds = x + dx >= 0 && x + dx < gridWidth;
+                        boolean isDyInbounds = y + dy >= 0 && y + dy < rowList.size();
+
+                        if (isDxInbounds && isDyInbounds) {
+
+                            // second corner: start + vector.
+                            boolean secondCorner = hasTree(rowList, x + dx, y + dy);
+                            // third corner: second corner + turned vector.
+                            boolean thirdCorner = hasTree(rowList, x + dx - dy, y + dy + dx);
+                            // fourth corner: start + turned vector.
+                            boolean fourthCorner = hasTree(rowList, x - dy, y + dx);
+
+                            if (secondCorner && thirdCorner && fourthCorner) {
+
+                                totalSquares++;
+                            }
+                        }
+                    }
                 }
-            } 
+            }
         }
 
-        return totalSquares;
+        // get squares and rotated squares.
+        return getSquares(rowList) + totalSquares;
+    }
+
+    private static boolean hasTree(List<List<Integer>> rowList, int x, int y) {
+        return y >= 0 && y < rowList.size() && rowList.get(y).contains(x);
     }
 
     public static void main(String[] args) throws IOException {
@@ -96,9 +125,9 @@ public class FoggyForest {
             rowList.add(intList);
         }
 
-        boolean symSquares = true;
-        System.out.println("Day 3 - Part One -> " + getSquares(rowList, !symSquares));
+        Integer gridWidth = inputList.get(0).length();
 
-        System.out.println("Day 3 - Part Two -> " + getSquares(rowList, symSquares));
+        System.out.println("Day 3 - Part One -> " + getSquares(rowList));
+        System.out.println("Day 3 - Part Two -> " + getRotatedSquares(rowList, gridWidth));
     }
 }
