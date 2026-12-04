@@ -71,23 +71,16 @@ public class FoggyForest {
                     // create y vector.
                     for (int dy = 1; dy < rowList.size(); dy++) {
 
-                        // check the new coords are inbounds.
-                        boolean isDxInbounds = x + dx >= 0 && x + dx < gridWidth;
-                        boolean isDyInbounds = y + dy >= 0 && y + dy < rowList.size();
+                        // second corner: start + vector.
+                        boolean secondCorner = hasTree(rowList, x + dx, y + dy);
+                        // third corner: second corner + turned vector.
+                        boolean thirdCorner = hasTree(rowList, x + dx - dy, y + dy + dx);
+                        // fourth corner: start + turned vector.
+                        boolean fourthCorner = hasTree(rowList, x - dy, y + dx);
 
-                        if (isDxInbounds && isDyInbounds) {
+                        if (secondCorner && thirdCorner && fourthCorner) {
 
-                            // second corner: start + vector.
-                            boolean secondCorner = hasTree(rowList, x + dx, y + dy);
-                            // third corner: second corner + turned vector.
-                            boolean thirdCorner = hasTree(rowList, x + dx - dy, y + dy + dx);
-                            // fourth corner: start + turned vector.
-                            boolean fourthCorner = hasTree(rowList, x - dy, y + dx);
-
-                            if (secondCorner && thirdCorner && fourthCorner) {
-
-                                totalSquares++;
-                            }
+                            totalSquares++;
                         }
                     }
                 }
