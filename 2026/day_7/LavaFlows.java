@@ -23,13 +23,8 @@ public class LavaFlows {
             boolean isFrom = (currString[1] + currString[3]).equals("isfrom");
             boolean isAt = (currString[1] + currString[2]).equals("isat");
 
-            // creates "between GHDTJ and PMQCW".
-            if (isBetween) {
-                parsedMap.put(currString[0], String.join(" ", Arrays.copyOfRange(currString, 2, currString.length)));
-            }
-
-            // creates "+208,+133 from TVW".
-            if (isFrom) {
+            // creates "between GHDTJ and PMQCW". ||  creates "+208,+133 from TVW".
+            if (isBetween || isFrom) {
                 parsedMap.put(currString[0], String.join(" ", Arrays.copyOfRange(currString, 2, currString.length)));
             }
             
